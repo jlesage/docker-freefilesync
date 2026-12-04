@@ -55,7 +55,7 @@ RUN xx-verify /tmp/freefilesync/FreeFileSync/Build/Bin/FreeFileSync
 
 # Pull base image.
 
-FROM jlesage/baseimage-gui:alpine-3.21-v4.15.1
+FROM jlesage/baseimage-gui:alpine-3.21-v4.15.2
 
 ARG FREEFILESYNC_VERSION
 ARG DOCKER_IMAGE_VERSION
