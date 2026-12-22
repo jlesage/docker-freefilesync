@@ -1,5 +1,5 @@
 #
-# Implement changes documented in FreeFileSync 14.13 Bugs.txt.
+# Implement changes documented in FreeFileSync 14.14 Bugs.txt.
 #
 --- a/lib/ftp.c
 +++ b/lib/ftp.c

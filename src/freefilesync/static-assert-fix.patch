@@ -21,7 +21,7 @@
  //-------------------------------------------------------------------------------------------
 --- a/zen/basic_math.h
 +++ b/zen/basic_math.h
-@@ -233,6 +233,9 @@
+@@ -234,6 +234,9 @@
  }
  
  
@@ -31,7 +31,7 @@
  template <size_t N, class T> inline
  constexpr T power(T value)
  {
-@@ -241,7 +244,7 @@
+@@ -242,7 +245,7 @@
      else if constexpr (N == 3)
          return value * value * value;
      else //need more!?

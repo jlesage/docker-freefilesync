@@ -162,6 +162,7 @@ log "Configuring wxWidgets..."
         --disable-shared \
         --disable-xlocale \
         --disable-exceptions \
+        --disable-catch_segvs \
         --without-wayland \
         --with-gtk=3 \
 )

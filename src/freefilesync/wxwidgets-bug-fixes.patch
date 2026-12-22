@@ -1,22 +1,8 @@
 #
-# Implement changes documented in FreeFileSync 14.13 Bugs.txt.
+# Implement changes documented in FreeFileSync 14.14 Bugs.txt.
 #
---- a/include/wx/features.h
-+++ b/include/wx/features.h
-
-@@ -118,6 +118,9 @@
-     // This is an older synonym kept only for compatibility
-     #define wxHAVE_DPI_INDEPENDENT_PIXELS
- #endif
-+#if defined(__WXGTK20__)
-+    #define wxHAS_DPI_INDEPENDENT_PIXELS
-+#endif
- 
- #endif /*  _WX_FEATURES_H_ */
- 
 --- a/include/wx/settings.h
 +++ b/include/wx/settings.h
-
 @@ -10,6 +10,8 @@
  #ifndef _WX_SETTINGS_H_BASE_
  #define _WX_SETTINGS_H_BASE_
@@ -56,8 +42,7 @@
      // system ones, otherwise wxSystemSettings is just the same as
 --- a/src/aui/framemanager.cpp
 +++ b/src/aui/framemanager.cpp
-
-@@ -2983,36 +2983,22 @@
+@@ -2984,36 +2984,22 @@
  
  
          // determine the dock's minimum size
@@ -104,7 +89,6 @@
  
 --- a/src/gtk/button.cpp
 +++ b/src/gtk/button.cpp
-
 @@ -243,21 +243,6 @@
      if ( HasFlag(wxBU_NOTEXT) )
          return;
@@ -129,7 +113,6 @@
      // so "use-underline" GtkButton property remained unset
 --- a/src/gtk/menu.cpp
 +++ b/src/gtk/menu.cpp
-
 @@ -863,7 +863,7 @@
      }
  
@@ -141,8 +124,7 @@
  
 --- a/src/gtk/window.cpp
 +++ b/src/gtk/window.cpp
-
-@@ -4485,22 +4485,6 @@
+@@ -4479,22 +4479,6 @@
  
  void wxWindowGTK::ConnectWidget( GtkWidget *widget )
  {
@@ -167,8 +149,7 @@
      // wxRadioBox::Create()), connect to m_focusWidget for the keyboard events
 --- a/src/unix/sound.cpp
 +++ b/src/unix/sound.cpp
-
-@@ -735,7 +735,7 @@
+@@ -737,7 +737,7 @@
      else
          m_data->m_dataWithHeader = const_cast<wxUint8*>(data);
  
@@ -179,7 +160,6 @@
  }
 --- a/src/common/bmpbndl.cpp
 +++ b/src/common/bmpbndl.cpp
-
 @@ -326,6 +326,11 @@
  
  wxSize wxBitmapBundleImplSet::GetPreferredBitmapSizeAtScale(double scale) const
@@ -194,7 +174,6 @@
  
 --- a/src/common/toplvcmn.cpp
 +++ b/src/common/toplvcmn.cpp
-
 @@ -122,18 +122,8 @@
      // any more as no events will be sent to the hidden window and without idle
      // events we won't prune wxPendingDelete list and the application won't
@@ -213,17 +192,6 @@
 -    }
 +    Hide();
 +    wxWakeUpIdle();
- 
-     return true;
- }
---- a/src/common/stattextcmn.cpp
-+++ b/src/common/stattextcmn.cpp
-
-@@ -365,6 +365,7 @@
-     // We need to clear the existing unwrapped label as it doesn't correspond
-     // to the new value of the actual label any longer.
-     m_unwrappedLabel.clear();
-+    m_currentWrap = 0;
  
      return true;
  }
